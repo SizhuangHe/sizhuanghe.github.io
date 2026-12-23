@@ -1,0 +1,9 @@
+@misc{xiao2026exploringmulticellularregulatorynetworks,
+      title={Exploring multicellular regulatory networks with a multi-agent AI system},
+      author={Xiao Xiao and Jiashu He and Sizhuang He and Shiyang Zhang},
+      year={2026},
+      eprint={2612.35868},
+      archivePrefix={arXiv},
+      primaryClass={q-bio.QM},
+      url={https://arxiv.org/abs/2612.35868},
+}

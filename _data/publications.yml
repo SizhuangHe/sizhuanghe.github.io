@@ -97,6 +97,8 @@ main:
     conference_short: Preprint
     conference: Preprint
     status: preprint
+    pdf: https://arxiv.org/pdf/2612.35868
+    bibtex: /assets/bibs/mcrn.txt
     topics: [llm, bio]
     full_abstract: "Identifying ligand–receptor interactions that drive pathogenic cell states can reveal targets for therapeutic intervention. Yet linking intercellular signals to downstream transcriptional programs remains challenging: it requires both single-cell spatial resolution and transcriptome-wide coverage from scRNA-seq and imaging-based spatial transcriptomics but imputation results vary across methods, statistical models with different inductive bias and assumptions often disagree, and running multiple pipelines and evaluating their predictions against existing database and literature remain labor-intensive. Here we present MCRN-agent, a multi-agent framework for exploring multicellular regulatory networks through a graphical interface and natural-language queries. Given paired imaging-based spatial transcriptomics and single-cell RNA sequencing data, MCRN-agent prioritizes LR interactions by consensus across imputation methods and spatial signaling models, then integrates evidence from 12 curated resources and the literature through large language model reasoning. In breast cancer and Alzheimer’s disease, MCRN-agent identified LR interactions significantly associated with MRC1 expression in tumor-associated macrophages and microglial immune activation, respectively, with support across imputation methods and statistical models, databases and published studies. MCRN-agent enables systematic exploration of multicellular regulatory networks and prioritization of signaling interactions for experimental investigation."
 
