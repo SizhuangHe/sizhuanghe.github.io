@@ -1,0 +1,9 @@
+@misc{xiao2026teachinglargelanguagemodels,
+      title={Teaching Large Language Models Spatial Intercellular Regulatory Relationships},
+      author={Xiao Xiao and Shiyang Zhang and Sizhuang He and Jiashu He and Marissa Mao},
+      year={2026},
+      eprint={2612.33516},
+      archivePrefix={arXiv},
+      primaryClass={q-bio.GN},
+      url={https://arxiv.org/abs/2612.33516},
+}
