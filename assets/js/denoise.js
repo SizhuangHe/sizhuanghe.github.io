@@ -185,6 +185,63 @@ flux:{dur:5400,cap:'FLUX ▸ curved transport; experts switch with the regime',
     for(let i=0;i<s.np;i++){const pts=[];for(let k=0;k<=K*u;k++)pts.push(this.pos(s,i,k/K));pts.push(this.pos(s,i,u));const cut=Math.min(pts.length,K/2+1);
       lineP(pts.slice(0,cut),C.accent,1,.55);if(u>.5)lineP(pts.slice(cut-1),C.signal,1,.6);const e=pts[pts.length-1];if(u>0)dot(e[0],e[1],1.5,u>.5?C.signal:C.accent)}
     const y=g.H-g.p+1,x0=s.arc(s.st[0])[0],xm=s.arc(s.st[1])[0],x2=s.arc(s.st[2])[0];if(u>0){box(x0,y,Math.min(u,.5)/.5*(xm-x0),2,0,C.accent,.9);if(u>.5)box(xm,y,(u-.5)/.5*(x2-xm),2,0,C.signal,.9)}}},
+/* CS2 · a cell's spatial niche read as sentences: each neighbour, nearest first, becomes one line (its type and top genes;
+   where it sits shows on the map). From the lines the model says whether a target gene in the centre cell is above or
+   below its cell-type baseline */
+cs2:{dur:5600,cap:'CS2 ▸ a niche read as neighbor sentences; target gene up or down',
+  NB:[['T',['CD3E','IL7R','CCL5']],['B',['MS4A1','CD79A','CD19']],['Mac',['C1QA','CD68','APOE']],['End',['PECAM1','VWF','CLDN5']],['T',['GZMK','CD3E','NKG7']]],
+  PO:[[.34,-.24],[-.4,.28],[.06,.62],[-.58,-.36],[.6,.42]],
+  build(g){const s=g.s,p=g.p,f=g.fs?g.fs*.9:0,S=Math.min(g.H-2*p,g.W*.4);s.f=f;s.R=S/2;s.cx=p+s.R;s.cy=g.H/2;s.r=Math.max(1.6,S/22);
+    s.lh=f?f*1.7:Math.max(5,(g.H-2*p)/6.5);s.qh=f?f*2.9:s.lh*1.6;s.n=cl(Math.floor((g.H-2*p-s.qh)/s.lh),2,this.NB.length);
+    s.y0=(g.H-s.n*s.lh-s.qh)/2+s.lh/2;s.qy=s.y0+s.n*s.lh+s.lh*.3;s.ty=s.qy+(f?f*1.25:4);
+    s.rx=s.cx+s.R+Math.max(6,g.W*.04);s.rw=g.W-p-s.rx;s.tc=f?tw('End ',FM(f,400)):5;s.tx1=s.rx+s.rw-(f?f*2.7:10);
+    const sp=f?tw(' ',FM(f)):2;s.gn=this.NB.slice(0,s.n).map(([,gl])=>{const o=[];let x=s.tc;for(const w of gl){const ww=f?tw(w,FM(f)):w.length*2.1;if(x+ww>s.rw)break;o.push([w,x+ww/2]);x+=ww+sp}return o});
+    s.nb=this.PO.slice(0,s.n).map(([a,b])=>[s.cx+a*s.R,s.cy+b*s.R]);const pts=s.nb.concat([[s.cx,s.cy]]);
+    s.bg=[];for(let k=0,m=Math.round(S*S/80);k<m;k++){const x=p+g.rng()*S,y=s.cy-s.R+g.rng()*S,rr=.6+g.rng()*.5;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>s.r*2.2))s.bg.push([x,y,rr])}},
+  tri(x,y,h,up,c,a){const d=up?1:-1;A(a);X.fillStyle=c;X.beginPath();X.moveTo(x-h*.6,y+d*h*.45);X.lineTo(x+h*.6,y+d*h*.45);X.lineTo(x,y-d*h*.55);X.closePath();X.fill()},
+  draw(g,t){const s=g.s,f=s.f,n=s.n,r=s.r,TE=1100,ES=Math.min(560,2200/n),TQ=TE+n*ES+150,TP=TQ+450,TU=TP+800,fi=cl(t/500),nc=cl((t-450)/500);
+    dust(g,.5*(1-cl(t/TQ)));s.bg.forEach(q=>dot(q[0],q[1],q[2],C.graphite,.35*fi));
+    if(nc>0){A(1);X.strokeStyle=C.mask;X.lineWidth=1;X.setLineDash([2,2.5]);X.beginPath();X.arc(s.cx,s.cy,s.R-.5,-1.571,-1.571+6.283*nc);X.stroke();X.setLineDash([])}
+    s.nb.forEach(([x,y],i)=>{const te=TE+i*ES,on=t>=te,act=on&&t<te+ES;if(nc>0)lineP([[s.cx,s.cy],[x,y]],act?C.signal:on?C.accent:C.mask,1,act?0.9:on?0.45:nc)});
+    s.nb.forEach(([x,y],i)=>{const te=TE+i*ES,on=t>=te,act=on&&t<te+ES;
+      dot(x,y,r*.85,C.paper);A(fi);X.strokeStyle=act?C.signal:on?C.accent:C.graphite;X.lineWidth=1.1;X.beginPath();X.arc(x,y,r*.85,0,6.283);X.stroke();if(on)dot(x,y,r*.4,act?C.signal:C.accent);
+      if(!on)return;const y0=s.y0+i*s.lh,lc=1-cl((t-te-ES)/200);
+      if(lc>0){const u=eo((t-te)/260);lineP([[x+r,y],[lerp(x+r,s.rx-3,u),lerp(y,y0,u)]],C.signal,.8,.5*lc,[1.5,2])}
+      if(f)txt(this.NB[i][0],s.rx,y0+.5,act?C.signal:C.graphite,f,1,'left',400);else box(s.rx,y0-1.5,3,3,0,act?C.signal:C.graphite,.85);
+      s.gn[i].forEach(([w,x0],j)=>token(g,w,s.rx+x0,y0,1-cl((t-te-60-j*90)/180),C.ink,f))});
+    dot(s.cx,s.cy,r,t>=TU?C.signal:C.accent,fi);if(t>=TU)this.tri(s.cx+r*2.2,s.cy-r*1.3,r*1.6,1,C.signal,cl((t-TU)/250));
+    if(t<TQ)return;const qa=cl((t-TQ)/250),L=s.tx1-s.rx,xb=s.rx+L*.5,y=s.ty;
+    if(f)txt('Fib',s.rx,s.qy+.5,C.graphite,f,qa,'left',400);else box(s.rx,s.qy-1.5,3,3,0,C.graphite,.85*qa);
+    token(g,'CXCL13',s.rx+s.tc+(f?tw('CXCL13',FM(f)):12.6)/2,s.qy,1-cl((t-TQ-100)/200),C.accent,f);
+    lineP([[s.rx,y],[s.tx1,y]],C.rule,1,qa);lineP([[xb,y-3],[xb,y+3]],C.graphite,1,qa,[1,1]);
+    const u1=cl((t-TP)/400),u2=eo((t-TP-400)/(TU-TP-400));if(u1>0)box(s.rx,y-1,L*.5*u1,2,0,C.graphite,.7);if(u2>0)box(xb,y-1,L*.28*u2,2,0,C.signal,.95);
+    const th=f?f*.85:4,x1=s.tx1+(f?f*.9:3),x2=x1+(f?f*1.1:4.5);this.tri(x1,y,th,1,t>=TU?C.signal:C.mask,qa);this.tri(x2,y,th,0,C.mask,qa)}},
+/* MCRN-agent · candidate ligand–receptor pairs are called (or not) by every imputation × signalling-model pipeline, one
+   column per pipeline run; the rows re-rank by consensus, then a second agent checks each pair against curated
+   databases and the literature */
+mcrn:{dur:5800,cap:'MCRN-agent ▸ LR pairs ranked by consensus, then checked against evidence',
+  LR:['APP–CD74','MIF–CD74','GRN–SORT1','C3–ITGAM','SPP1–CD44'],
+  V:['101101110111','010011010010','111111011110','001000100010','100110101011'],EV:[[1,1],[1,0],[1,1],[0,0],[0,1]],
+  build(g){const s=g.s,p=g.p,f=g.fs?g.fs*.9:0,n=this.LR.length;s.f=f;s.n=n;s.dr=f?2.6:1.5;s.hd=f?f*1.8:4;
+    s.lw=f?Math.max(...this.LR.map(l=>tw(l,FM(f))))+6:0;s.ew=f?tw('db lit',FM(f*.85,400))+3:12;s.bw=Math.max(8,g.W*.08);
+    s.mx=p+s.lw;s.mw=g.W-p-s.ew-s.bw-6-s.mx;s.gg=Math.max(1.5,s.mw*.035);s.cw=(s.mw-3*s.gg)/12;
+    s.lh=(g.H-2*p-s.hd)/n;s.y0=p+s.hd+s.lh/2;s.ay=p+s.hd-s.dr-1;s.bx=s.mx+s.mw+3;s.ex=s.bx+s.bw+3;
+    const cnt=this.V.map(v=>[...v].filter(c=>c==='1').length);s.rk=[];[...Array(n).keys()].sort((a,b)=>cnt[b]-cnt[a]).forEach((i,r)=>{s.rk[i]=r})},
+  cx(s,j){return s.mx+j*s.cw+Math.floor(j/3)*s.gg},
+  dia(x,y,r,c,a){A(a);X.fillStyle=c;X.beginPath();X.moveTo(x,y-r);X.lineTo(x+r,y);X.lineTo(x,y+r);X.lineTo(x-r,y);X.closePath();X.fill()},
+  draw(g,t){const s=g.s,f=s.f,n=s.n,TC=700,CS=150,TS=TC+12*CS,TR=TS+250,TE=TR+800,ES=300,TF=TE+n*ES+150,ur=eo((t-TR)/600),cs=Math.min(s.cw-1.2,s.lh*.62),
+      jc=cl(Math.floor((t-TC)/CS)+1,0,12),ex1=s.ex+s.ew*.25,ex2=s.ex+s.ew*.75,mr=Math.max(1.6,cs*.42);
+    dust(g,.45*(1-cl(t/TR)));
+    if(f){const ha=cl(t/400),hy=g.p+f*.5,hf=f*.85;txt('impute × model',s.mx+s.mw/2,hy,C.graphite,hf,ha,'center',400);txt('db',ex1,hy,C.graphite,hf,ha,'center',400);txt('lit',ex2,hy,C.graphite,hf,ha,'center',400)}
+    if(t>=TC-150&&t<TR){const jf=cl((t-TC)/CS,0,11.99),j=jf|0;this.dia(this.cx(s,j)+s.cw*(jf-j)+cs/2,s.ay,s.dr,C.signal,cl((t-TC+150)/150)*cl((TR-t)/250))}
+    for(let i=0;i<n;i++){const y=s.y0+lerp(i,s.rk[i],ur)*s.lh,top=t>=TF&&s.rk[i]===0,lab=this.LR[i];
+      if(f)token(g,lab,g.p+tw(lab,FM(f))/2,y,1-cl((t-120-i*70)/220),top?C.signal:C.ink,f);
+      for(let j=0;j<12;j++){const x=this.cx(s,j),tc=TC+j*CS;if(t>=tc&&this.V[i][j]==='1'){const fr=t-tc<260;box(x,y-cs/2,cs,cs,1,fr?C.signal:C.accent,fr?1:.8)}else box(x,y-cs/2,cs,cs,1,C.mask,.7*cl(t/400))}
+      const c=[...this.V[i].slice(0,jc)].filter(q=>q==='1').length;box(s.bx,y-.5,s.bw,1,0,C.rule);if(c)box(s.bx,y-1.5,s.bw*c/12,3,0,top?C.signal:C.accent,.85);
+      const te=TE+s.rk[i]*ES+150;if(t>=te){const a=cl((t-te)/200),[d,l]=this.EV[i];A(.7*a);X.strokeStyle=C.graphite;X.lineWidth=1;
+        if(d)box(ex1-mr,y-mr,2*mr,2*mr,.5,C.accent,a);else{A(.7*a);X.strokeRect(ex1-mr+.5,y-mr+.5,2*mr-1,2*mr-1)}
+        if(l)dot(ex2,y,mr,C.accent,a);else{A(.7*a);X.beginPath();X.arc(ex2,y,mr-.5,0,6.283);X.stroke()}}}
+    if(t>=TE-150&&t<TF+200){const rf=cl((t-TE)/ES,0,n-1);this.dia((ex1+ex2)/2,s.y0+rf*s.lh,s.dr,C.signal,cl((t-TE+150)/150)*cl((TF+200-t)/250))}}},
 /* TANTE · rollout by local Taylor expansions; the step shrinks where the solution curves sharply */
 tante:{dur:5600,cap:'TANTE ▸ Taylor steps sized to the dynamics',
   uf:x=>.5+.22*Math.sin(2*Math.PI*1.1*x)+.28*Math.exp(-(((x-.58)/.07)**2)),
