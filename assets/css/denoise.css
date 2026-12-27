@@ -214,6 +214,7 @@ html:not(.js) .abs-t{display:none}
 .yr{font:400 12px/1.9 var(--mono);color:var(--graphite)}
 
 /* open source: one card per project, the whole card is the link */
+.prose+.oss{margin-top:18px}
 .oss{grid-column:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .oss a{display:flex;flex-direction:column;height:100%;padding:16px 18px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);transition:border-color .2s}
 .oss a:hover{border-color:var(--mask)}

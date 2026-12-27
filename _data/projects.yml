@@ -1,3 +1,5 @@
+intro: I use [Paseo](https://paseo.sh) heavily as my agent orchestrator across work
+  and daily life, and building plugins for it is one of my favorite hobbies.
 projects:
 - name: Multitasker
   description: A Paseo plugin that shows every agent session as a tree and gives agents
