@@ -7,3 +7,11 @@ projects:
   - TypeScript
   - Paseo
   stars: 2
+- name: Session cost
+  description: A Paseo plugin that shows what an agent session has cost, its tokens,
+    context size and cache hit rate.
+  github: https://github.com/SizhuangHe/paseo-session-cost
+  tags:
+  - TypeScript
+  - Paseo
+  stars: 0
