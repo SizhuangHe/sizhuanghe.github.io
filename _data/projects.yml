@@ -17,3 +17,11 @@ projects:
   - TypeScript
   - Paseo
   stars: 0
+- name: Agent Updater
+  description: A Paseo plugin that checks the agent CLIs on the host for new versions
+    and updates them with one button.
+  github: https://github.com/SizhuangHe/paseo-cli-updates
+  tags:
+  - TypeScript
+  - Paseo
+  stars: 0
