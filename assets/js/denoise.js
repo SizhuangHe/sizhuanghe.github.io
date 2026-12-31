@@ -242,6 +242,44 @@ mcrn:{dur:5800,cap:'MCRN-agent ▸ LR pairs ranked by consensus, then checked ag
         if(d)box(ex1-mr,y-mr,2*mr,2*mr,.5,C.accent,a);else{A(.7*a);X.strokeRect(ex1-mr+.5,y-mr+.5,2*mr-1,2*mr-1)}
         if(l)dot(ex2,y,mr,C.accent,a);else{A(.7*a);X.beginPath();X.arc(ex2,y,mr-.5,0,6.283);X.stroke()}}}
     if(t>=TE-150&&t<TF+200){const rf=cl((t-TE)/ES,0,n-1);this.dia((ex1+ex2)/2,s.y0+rf*s.lh,s.dr,C.signal,cl((t-TE+150)/150)*cl((TF+200-t)/250))}}},
+/* MethylGraph · a multilayer heterogeneous knowledge graph (literature, clocks/EWAS, CpG sites, genes);
+   a multi-hop query traverses across layers from one entity to another */
+methylgraph:{dur:5400,cap:'MethylGraph ▸ multi-hop traversal across methylation layers',
+  LAY:['lit','clock','CpG','gene'],
+  ND:[[.14,.42,.70,.90],[.18,.48,.76],[.10,.32,.56,.82],[.22,.50,.78]],
+  ED:[[[0,0],[0,1],[1,0],[1,1],[2,1],[2,2],[3,2]],
+      [[0,0],[0,1],[1,1],[1,2],[2,2],[2,3]],
+      [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]]],
+  PATH:[[3,0],[2,1],[1,0],[0,1],[1,1],[2,2],[3,2]],
+  build(g){const s=g.s,p=g.p,f=g.fs?g.fs*.85:0;s.f=f;
+    s.lw=f?tw('clock',FM(f,400))+6:0;s.x0=p+s.lw;s.x1=g.W-p-2;s.w=s.x1-s.x0;
+    s.ph=(g.H-2*p)/4;s.ly=i=>p+s.ph*(i+.5);
+    s.pt=(l,j)=>[s.x0+this.ND[l][j]*s.w,s.ly(l)+(j%2?-.8:.8)]},
+  draw(g,t){const s=g.s,f=s.f,fi=cl(t/450),TS=550,HS=580,nH=this.PATH.length-1,TE=TS+nH*HS;
+    dust(g,.4*(1-cl(t/TE)));
+    for(let l=0;l<4;l++){const y=s.ly(l);
+      lineP([[s.x0-2,y],[s.x1+2,y]],C.rule,1,.75*fi,[2,3]);
+      if(f)txt(this.LAY[l],g.p,y+.5,C.graphite,f,fi,'left',400)}
+    for(let l=0;l<3;l++)for(const[a,b]of this.ED[l])lineP([s.pt(l,a),s.pt(l+1,b)],C.mask,1,.45*fi);
+    for(let l=0;l<4;l++)for(let j=0;j<this.ND[l].length-1;j++)lineP([s.pt(l,j),s.pt(l,j+1)],C.rule,.8,.6*fi);
+    const prog=cl((t-TS)/HS,0,nH),kDone=Math.floor(prog);
+    if(t>=TS){
+      for(let i=0;i<Math.min(kDone,nH);i++){
+        lineP([s.pt(...this.PATH[i]),s.pt(...this.PATH[i+1])],C.accent,1.8,.9)}
+      if(kDone<nH){
+        const u=eo(prog-kDone),a=s.pt(...this.PATH[kDone]),b=s.pt(...this.PATH[kDone+1]),
+          cur=[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
+        lineP([a,cur],C.signal,2,1);dot(cur[0],cur[1],2.4,C.signal,1)}}
+    const hit=new Map();if(t>=TS)for(let i=0;i<=Math.min(kDone,nH);i++){const k=this.PATH[i].join(',');hit.set(k,i)}
+    const endKey=this.PATH[nH].join(','),startKey=this.PATH[0].join(',');
+    for(let l=0;l<4;l++)for(let j=0;j<this.ND[l].length;j++){
+      const[x,y]=s.pt(l,j),key=l+','+j,hi=hit.get(key),r=f?2.6:1.8;
+      if(hi!=null){const act=(t>=TS&&t<TE&&hi===kDone)||(t>=TE&&(key===startKey||key===endKey));
+        dot(x,y,r+.7,C.paper,1);dot(x,y,r,act?C.signal:C.accent,1)}
+      else{dot(x,y,r*.8,C.paper,fi);A(.85*fi);X.strokeStyle=C.graphite;X.lineWidth=1;X.beginPath();X.arc(x,y,r*.8,0,6.283);X.stroke()}}
+    if(t>=TE){const p0=s.pt(...this.PATH[0]),p1=s.pt(...this.PATH[nH]),ra=cl((t-TE)/300);
+      A(.5*ra);X.strokeStyle=C.signal;X.lineWidth=1;
+      for(const q of[p0,p1]){X.beginPath();X.arc(q[0],q[1],(f?2.6:1.8)+2.4,0,6.283);X.stroke()}}}},
 /* TANTE · rollout by local Taylor expansions; the step shrinks where the solution curves sharply */
 tante:{dur:5600,cap:'TANTE ▸ Taylor steps sized to the dynamics',
   uf:x=>.5+.22*Math.sin(2*Math.PI*1.1*x)+.28*Math.exp(-(((x-.58)/.07)**2)),

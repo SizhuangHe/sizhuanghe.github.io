@@ -104,6 +104,19 @@ main:
     thumb: mcrn
     full_abstract: "Identifying ligand–receptor interactions that drive pathogenic cell states can reveal targets for therapeutic intervention. Yet linking intercellular signals to downstream transcriptional programs remains challenging: it requires both single-cell spatial resolution and transcriptome-wide coverage from scRNA-seq and imaging-based spatial transcriptomics but imputation results vary across methods, statistical models with different inductive bias and assumptions often disagree, and running multiple pipelines and evaluating their predictions against existing database and literature remain labor-intensive. Here we present MCRN-agent, a multi-agent framework for exploring multicellular regulatory networks through a graphical interface and natural-language queries. Given paired imaging-based spatial transcriptomics and single-cell RNA sequencing data, MCRN-agent prioritizes LR interactions by consensus across imputation methods and spatial signaling models, then integrates evidence from 12 curated resources and the literature through large language model reasoning. In breast cancer and Alzheimer’s disease, MCRN-agent identified LR interactions significantly associated with MRC1 expression in tumor-associated macrophages and microglial immune activation, respectively, with support across imputation methods and statistical models, databases and published studies. MCRN-agent enables systematic exploration of multicellular regulatory networks and prioritization of signaling interactions for experimental investigation."
 
+  - title: "How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents"
+    alt_title: "MethylGraph"
+    authors: Daanish Aleem Qureshi, Syed Asad Rizvi, Jenel Armstrong, Aakash Patel, Shiyang Zhang, <b><u>Sizhuang He</u></b>, Peiwen Li, Albert Higgins-Chen and David van Dijk
+    date: Dec 2026
+    conference_short: Preprint
+    conference: Preprint
+    status: preprint
+    pdf: https://arxiv.org/pdf/2612.46034
+    bibtex: /assets/bibs/methylgraph.txt
+    topics: [llm, bio]
+    thumb: methylgraph
+    full_abstract: "AI agents answer biological questions by querying databases and knowledge graphs, yet how the storage format of that knowledge affects their accuracy and efficiency has not been measured. In this work, we conduct a controlled study of different data storage formats for DNA methylation data, a domain which requires structured retrieval. We introduce MethylGraph, a multilayer heterogeneous knowledge graph with over 131,000 entities and 766,000 edges covering DNA methylation concepts and literature. Holding the facts fixed, we give the same agent MethylGraph or one of four other storage formats and compare accuracy and token use on MethylForms, a benchmark of 701 questions derived from existing DNA methylation databases. On ordinary questions, MethylGraph with gpt-5.6-luna as the model was as accurate as SQL (97.7% against 98.3%, 95% CI for the difference -1.7 to 0.5) and used 32% fewer tokens. On long-path questions spanning many relation types, MethylGraph was more accurate than SQL by 52.3% (100% against 47.7%, 95% CI 42.4 to 62.1) and used 83% fewer tokens, showing that graph traversal outperforms SQL on these questions. The open-weight Qwen3.8-27B was also more accurate with MethylGraph on these questions. We will release MethylForms and supporting code."
+
   - title: Non-Markovian Discrete Diffusion with Causal Language Models
     alt_title: "CaDDi"
     paper_id: "5biMMmIAAAAJ:9yKSN-GCB0IC"

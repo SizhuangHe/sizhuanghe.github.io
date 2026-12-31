@@ -1,0 +1,9 @@
+@misc{qureshi2026storageformatmethylationknowledge,
+      title={How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents},
+      author={Daanish Aleem Qureshi and Syed Asad Rizvi and Jenel Armstrong and Aakash Patel and Shiyang Zhang and Sizhuang He and Peiwen Li and Albert Higgins-Chen and David van Dijk},
+      year={2026},
+      eprint={2612.46034},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.46034},
+}
